@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><i data-lucide="shield-check"></i><span>Nova HR</span></div>
+            <nav class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link"><i data-lucide="user"></i><span>Profile</span></a></li>
+                <li class="nav-item"><a href="documents.html" class="nav-link active"><i data-lucide="file-text"></i><span>Documents</span></a></li>
+                <li class="nav-item"><a href="performance.html" class="nav-link"><i data-lucide="trending-up"></i><span>Performance</span></a></li>
+                <li class="nav-item"><a href="leave.html" class="nav-link"><i data-lucide="calendar"></i><span>Leave</span></a></li>
+                <li class="nav-item"><a href="feedback.html" class="nav-link"><i data-lucide="message-square"></i><span>Feedback</span></a></li>
+                <li class="nav-item"><a href="chatbot.html" class="nav-link"><i data-lucide="bot"></i><span>AI Assistant</span></a></li>
+            </nav>
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">E</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">employee@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">EMPLOYEE</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);"><i data-lucide="log-out" style="width: 18px;"></i></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <h2>Resume & Documents</h2>
+            </header>
+
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <h3 style="margin-bottom: 24px;">Upload New Document</h3>
+                <div id="dropZone" style="border: 2px dashed var(--border); padding: 60px; border-radius: var(--radius); text-align: center; background: rgba(138, 180, 248, 0.02); transition: var(--transition);">
+                    <i data-lucide="upload-cloud" style="width: 64px; height: 64px; color: var(--accent); margin-bottom: 16px;"></i>
+                    <h4>Drag and drop your files here</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">PDF, DOCX up to 10MB</p>
+                    <input type="file" id="resumeUpload" style="display: none;">
+                    <label for="resumeUpload" class="btn btn-primary" style="cursor: pointer;">Browse Files</label>
+                </div>
+                <div id="uploadStatus" style="display: none; padding: 16px; margin-top: 16px; border-radius: 8px; font-size: 0.875rem; background: rgba(129, 201, 149, 0.1); color: #81C995; border: 1px solid rgba(129, 201, 149, 0.2);"></div>
+                <button id="uploadBtn" class="btn btn-primary" style="width: 100%; margin-top: 24px;">Confirm Upload</button>
+            </div>
+
+            <div class="card" style="max-width: 800px; margin: 32px auto 0;">
+                <h3 style="margin-bottom: 16px;">Recent Documents</h3>
+                <div class="candidate-list">
+                    <div class="candidate-item">
+                        <div class="candidate-info">
+                            <i data-lucide="file-text" style="color: var(--accent);"></i>
+                            <div>
+                                <div style="font-weight: 500;">Resume_Final.pdf</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">Uploaded 2 days ago</div>
+                            </div>
+                        </div>
+                        <i data-lucide="download" style="cursor: pointer; color: var(--text-secondary);"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+        const dropZone = document.getElementById('dropZone');
+        ['dragenter', 'dragover'].forEach(e => dropZone.addEventListener(e, (ev) => {
+            ev.preventDefault();
+            dropZone.style.borderColor = 'var(--accent)';
+            dropZone.style.background = 'rgba(138, 180, 248, 0.05)';
+        }));
+        ['dragleave', 'drop'].forEach(e => dropZone.addEventListener(e, (ev) => {
+            ev.preventDefault();
+            dropZone.style.borderColor = 'var(--border)';
+            dropZone.style.background = 'rgba(138, 180, 248, 0.02)';
+        }));
+    </script>
+</body>
+</html>

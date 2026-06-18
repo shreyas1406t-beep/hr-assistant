@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar placeholder (identical across pages) -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i data-lucide="shield-check"></i>
+                <span>Nova HR</span>
+            </div>
+            <nav class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link active"><i data-lucide="user"></i><span>Profile</span></a></li>
+                <li class="nav-item"><a href="documents.html" class="nav-link"><i data-lucide="file-text"></i><span>Documents</span></a></li>
+                <li class="nav-item"><a href="performance.html" class="nav-link"><i data-lucide="trending-up"></i><span>Performance</span></a></li>
+                <li class="nav-item"><a href="leave.html" class="nav-link"><i data-lucide="calendar"></i><span>Leave</span></a></li>
+                <li class="nav-item"><a href="feedback.html" class="nav-link"><i data-lucide="message-square"></i><span>Feedback</span></a></li>
+                <li class="nav-item"><a href="chatbot.html" class="nav-link"><i data-lucide="bot"></i><span>AI Assistant</span></a></li>
+            </nav>
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">E</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">employee@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">EMPLOYEE</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);"><i data-lucide="log-out" style="width: 18px;"></i></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <h2>My Profile</h2>
+            </header>
+
+            <div class="card" style="max-width: 600px; margin: 0 auto; padding: 40px; text-align: center;">
+                <div class="profile-img" style="width: 120px; height: 120px; font-size: 3rem; margin: 0 auto 24px;">E</div>
+                <h2 id="profileName" style="margin-bottom: 8px;">Employee User</h2>
+                <p id="profileEmail" style="color: var(--text-secondary); margin-bottom: 32px;">employee@nova.com</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; text-align: left;">
+                    <div>
+                        <label>Role</label>
+                        <div style="font-weight: 500;">Software Engineer</div>
+                    </div>
+                    <div>
+                        <label>Department</label>
+                        <div style="font-weight: 500;">Technology</div>
+                    </div>
+                    <div>
+                        <label>Location</label>
+                        <div style="font-weight: 500;">San Francisco, CA</div>
+                    </div>
+                    <div>
+                        <label>Joining Date</label>
+                        <div style="font-weight: 500;">Jan 15, 2024</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary" style="margin-top: 40px; width: 100%;">Edit Profile</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+        const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        if (user.email) {
+            document.getElementById('profileEmail').textContent = user.email;
+            document.getElementById('profileName').textContent = user.email.split('@')[0].toUpperCase();
+        }
+    </script>
+</body>
+</html>

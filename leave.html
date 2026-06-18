@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><i data-lucide="shield-check"></i><span>Nova HR</span></div>
+            <nav class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link"><i data-lucide="user"></i><span>Profile</span></a></li>
+                <li class="nav-item"><a href="documents.html" class="nav-link"><i data-lucide="file-text"></i><span>Documents</span></a></li>
+                <li class="nav-item"><a href="performance.html" class="nav-link"><i data-lucide="trending-up"></i><span>Performance</span></a></li>
+                <li class="nav-item"><a href="leave.html" class="nav-link active"><i data-lucide="calendar"></i><span>Leave</span></a></li>
+                <li class="nav-item"><a href="feedback.html" class="nav-link"><i data-lucide="message-square"></i><span>Feedback</span></a></li>
+                <li class="nav-item"><a href="chatbot.html" class="nav-link"><i data-lucide="bot"></i><span>AI Assistant</span></a></li>
+            </nav>
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">E</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">employee@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">EMPLOYEE</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);"><i data-lucide="log-out" style="width: 18px;"></i></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <div>
+                    <h2>Leave Management</h2>
+                    <p style="color: var(--text-secondary);">Manage your time off and view history.</p>
+                </div>
+            </header>
+
+            <div class="grid grid-2">
+                <!-- Apply Leave Form -->
+                <div class="card">
+                    <h3 style="margin-bottom: 24px;">Apply for Leave</h3>
+                    <div class="form-group">
+                        <label>Leave Type</label>
+                        <select>
+                            <option>Annual Leave</option>
+                            <option>Sick Leave</option>
+                            <option>Personal Leave</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-2" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason</label>
+                        <textarea rows="3" placeholder="Explain the reason for leave..."></textarea>
+                    </div>
+                    <button id="applyLeaveBtn" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 12px; text-align: center;">
+                        Alternatively, type "apply leave" in the <a href="chatbot.html">AI Assistant</a>.
+                    </p>
+                </div>
+
+                <!-- Balance & History -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <div class="card stat-card">
+                        <div class="stat-label">Available Balance</div>
+                        <div class="stat-value" id="leaveBalance">Loading...</div>
+                        <div class="stat-trend trend-up">Paid Time Off</div>
+                    </div>
+                    
+                    <div class="card" style="flex: 1;">
+                        <h3 style="margin-bottom: 16px;">Leave History</h3>
+                        <div class="candidate-list">
+                            <div class="candidate-item">
+                                <div class="candidate-info">
+                                    <div class="status-badge status-approved">Approved</div>
+                                    <div>
+                                        <div style="font-weight: 500;">Annual Leave</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Oct 12 - Oct 14, 2024</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="candidate-item">
+                                <div class="candidate-info">
+                                    <div class="status-badge status-pending">Pending</div>
+                                    <div>
+                                        <div style="font-weight: 500;">Sick Leave</div>
+                                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Nov 02 - Nov 03, 2024</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+        const token = localStorage.getItem('jwt_token');
+        
+        // Use the /chat endpoint intent to get balance for consistency
+        async function fetchBalance() {
+            try {
+                const res = await fetch('http://localhost:5000/chat', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ message: 'leave balance' })
+                });
+                const data = await res.json();
+                document.getElementById('leaveBalance').textContent = data.response;
+            } catch(e) {
+                document.getElementById('leaveBalance').textContent = "Error loading";
+            }
+        }
+        fetchBalance();
+
+        document.getElementById('applyLeaveBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('applyLeaveBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            try {
+                const res = await fetch('http://localhost:5000/chat', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ message: 'apply leave' })
+                });
+                const data = await res.json();
+                alert(data.response);
+                fetchBalance();
+            } catch(e) {
+                alert('Failed to apply for leave.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Submit Request';
+            }
+        });
+    </script>
+</body>
+</html>

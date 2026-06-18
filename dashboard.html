@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .action-card {
+            background: var(--bg-hover);
+            padding: 16px;
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+        .action-card:hover {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+        .action-card i {
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i data-lucide="shield-check"></i>
+                <span>Nova HR</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i data-lucide="user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="documents.html" class="nav-link">
+                        <i data-lucide="file-text"></i>
+                        <span>Documents</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="performance.html" class="nav-link">
+                        <i data-lucide="trending-up"></i>
+                        <span>Performance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="leave.html" class="nav-link">
+                        <i data-lucide="calendar"></i>
+                        <span>Leave</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="feedback.html" class="nav-link">
+                        <i data-lucide="message-square"></i>
+                        <span>Feedback</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="chatbot.html" class="nav-link">
+                        <i data-lucide="bot"></i>
+                        <span>AI Assistant</span>
+                    </a>
+                </li>
+            </nav>
+
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">E</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">employee@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">EMPLOYEE</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);">
+                    <i data-lucide="log-out" style="width: 18px;"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="navbar">
+                <div>
+                    <h2 id="welcomeText">Welcome back, Employee</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">Here is what's happening today.</p>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <i data-lucide="bell" style="cursor: pointer; color: var(--text-secondary);"></i>
+                </div>
+            </header>
+
+            <div class="grid grid-3">
+                <!-- Stat Cards -->
+                <div class="card stat-card">
+                    <div class="stat-label">Leaves Remaining</div>
+                    <div class="stat-value" id="dashLeaveBalance">20</div>
+                    <div class="stat-trend trend-up">Available</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Performance Score</div>
+                    <div class="stat-value">92%</div>
+                    <div class="stat-trend trend-up">Top 5%</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">Active Tasks</div>
+                    <div class="stat-value">4</div>
+                    <div class="stat-trend">2 due today</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; margin-bottom: 20px;">Quick Actions</h3>
+            <div class="quick-actions">
+                <a href="leave.html" class="action-card">
+                    <i data-lucide="calendar-plus"></i>
+                    <div>Apply Leave</div>
+                </a>
+                <a href="performance.html" class="action-card">
+                    <i data-lucide="bar-chart-3"></i>
+                    <div>View Performance</div>
+                </a>
+                <a href="documents.html" class="action-card">
+                    <i data-lucide="upload"></i>
+                    <div>Upload Docs</div>
+                </a>
+                <a href="chatbot.html" class="action-card">
+                    <i data-lucide="message-circle"></i>
+                    <div>Ask AI</div>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        if (currentUser.email) {
+            const name = currentUser.email.split('@')[0];
+            document.getElementById('welcomeText').textContent = `Welcome back, ${name.charAt(0).toUpperCase() + name.slice(1)}`;
+        }
+
+        // Fetch leave balance for overview
+        const token = localStorage.getItem('jwt_token');
+        if (token) {
+            fetch('http://localhost:5000/chat', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ message: 'leave balance' })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const balance = data.response.match(/\d+/);
+                if (balance) document.getElementById('dashLeaveBalance').textContent = balance[0];
+            });
+        }
+    </script>
+</body>
+</html>

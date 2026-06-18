@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><i data-lucide="shield-check"></i><span>Nova HR</span></div>
+            <nav class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link"><i data-lucide="user"></i><span>Profile</span></a></li>
+                <li class="nav-item"><a href="documents.html" class="nav-link"><i data-lucide="file-text"></i><span>Documents</span></a></li>
+                <li class="nav-item"><a href="performance.html" class="nav-link"><i data-lucide="trending-up"></i><span>Performance</span></a></li>
+                <li class="nav-item"><a href="leave.html" class="nav-link"><i data-lucide="calendar"></i><span>Leave</span></a></li>
+                <li class="nav-item"><a href="feedback.html" class="nav-link active"><i data-lucide="message-square"></i><span>Feedback</span></a></li>
+                <li class="nav-item"><a href="chatbot.html" class="nav-link"><i data-lucide="bot"></i><span>AI Assistant</span></a></li>
+            </nav>
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">E</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">employee@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">EMPLOYEE</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);"><i data-lucide="log-out" style="width: 18px;"></i></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <h2>Feedback History</h2>
+            </header>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="card" style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Latest Peer Reviews</h3>
+                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.875rem;">Request Feedback</button>
+                    </div>
+                    
+                    <div class="feedback-msg feedback-ai">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                            <strong style="color: var(--accent);">AI Performance Assistant</strong>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">2h ago</span>
+                        </div>
+                        <p>Based on your recent git commits, your code review response time has improved by 40%. Keep up the proactive communication!</p>
+                    </div>
+
+                    <div class="feedback-msg feedback-hr">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                            <strong style="color: #81C995;">Sarah (Team Lead)</strong>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">Oct 22, 2024</span>
+                        </div>
+                        <p>Excellent handling of the client demo yesterday. Your technical explanations were clear and helped bridge the gap for the non-technical stakeholders.</p>
+                    </div>
+
+                    <div class="feedback-msg feedback-hr">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                            <strong style="color: #81C995;">HR Management</strong>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">Oct 15, 2024</span>
+                        </div>
+                        <p>Thank you for completing the security training ahead of the deadline.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Skill Improvements Suggestions</h3>
+                    <div class="grid grid-3" style="gap: 16px; margin-top: 20px;">
+                        <div style="background: var(--bg-primary); padding: 16px; border-radius: 8px;">
+                            <i data-lucide="book-open" style="color: var(--accent); margin-bottom: 8px;"></i>
+                            <div style="font-weight: 500; font-size: 0.875rem;">Cloud Architecture</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Recommended by Sarah</div>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 16px; border-radius: 8px;">
+                            <i data-lucide="users" style="color: var(--accent); margin-bottom: 8px;"></i>
+                            <div style="font-weight: 500; font-size: 0.875rem;">Public Speaking</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Based on AI analysis</div>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 16px; border-radius: 8px;">
+                            <i data-lucide="code" style="color: var(--accent); margin-bottom: 8px;"></i>
+                            <div style="font-weight: 500; font-size: 0.875rem;">Rust Programming</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Optional career track</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

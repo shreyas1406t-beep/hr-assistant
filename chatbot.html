@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        #chatMessages {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+            flex: 1;
+            padding: 20px;
+            background: rgba(32, 33, 36, 0.3);
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        .chat-container-full {
+            height: calc(100vh - 160px);
+            display: flex;
+            flex-direction: column;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><i data-lucide="shield-check"></i><span>Nova HR</span></div>
+            <nav class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link"><i data-lucide="user"></i><span>Profile</span></a></li>
+                <li class="nav-item"><a href="documents.html" class="nav-link"><i data-lucide="file-text"></i><span>Documents</span></a></li>
+                <li class="nav-item"><a href="performance.html" class="nav-link"><i data-lucide="trending-up"></i><span>Performance</span></a></li>
+                <li class="nav-item"><a href="leave.html" class="nav-link"><i data-lucide="calendar"></i><span>Leave</span></a></li>
+                <li class="nav-item"><a href="feedback.html" class="nav-link"><i data-lucide="message-square"></i><span>Feedback</span></a></li>
+                <li class="nav-item"><a href="chatbot.html" class="nav-link active"><i data-lucide="bot"></i><span>AI Assistant</span></a></li>
+            </nav>
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">E</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">employee@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">EMPLOYEE</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);"><i data-lucide="log-out" style="width: 18px;"></i></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <div>
+                    <h2>AI Assistant</h2>
+                    <p style="color: var(--text-secondary);">Ask about policies, apply for leave, or get career advice.</p>
+                </div>
+                <button id="toggleSpeakerBtn" class="btn btn-secondary" style="padding: 10px;">
+                    <i data-lucide="volume-x" id="speakerIcon"></i>
+                </button>
+            </header>
+
+            <div class="chat-container-full">
+                <div id="chatMessages">
+                    <div class="feedback-msg feedback-ai" style="max-width: 80%; align-self: flex-start;">
+                        <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px;">HR Assistant</div>
+                        Hello! I'm your dedicated HR AI. How can I help you today?
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 12px; align-items: center; background: var(--bg-secondary); padding: 16px; border-radius: 12px; border: 1px solid var(--border);">
+                    <button id="micBtn" class="btn btn-secondary" style="padding: 12px; border-radius: 50%; width: 48px; height: 48px;">
+                        <i data-lucide="mic"></i>
+                    </button>
+                    <input type="text" id="chatInput" placeholder="Type your request here..." style="flex: 1; border: none; background: transparent; padding: 10px; font-size: 1rem;">
+                    <button id="sendChatBtn" class="btn btn-primary" style="padding: 12px 20px;">
+                        <i data-lucide="send" style="width: 20px; height: 20px;"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo"><i data-lucide="shield-check"></i><span>Nova HR</span></div>
+            <nav class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link"><i data-lucide="user"></i><span>Profile</span></a></li>
+                <li class="nav-item"><a href="documents.html" class="nav-link"><i data-lucide="file-text"></i><span>Documents</span></a></li>
+                <li class="nav-item"><a href="performance.html" class="nav-link active"><i data-lucide="trending-up"></i><span>Performance</span></a></li>
+                <li class="nav-item"><a href="leave.html" class="nav-link"><i data-lucide="calendar"></i><span>Leave</span></a></li>
+                <li class="nav-item"><a href="feedback.html" class="nav-link"><i data-lucide="message-square"></i><span>Feedback</span></a></li>
+                <li class="nav-item"><a href="chatbot.html" class="nav-link"><i data-lucide="bot"></i><span>AI Assistant</span></a></li>
+            </nav>
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">E</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">employee@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">EMPLOYEE</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);"><i data-lucide="log-out" style="width: 18px;"></i></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="navbar">
+                <h2>Performance Analytics</h2>
+            </header>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3 style="margin-bottom: 24px;">Growth Metrics</h3>
+                    <div style="margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 8px;">
+                            <span>Technical Skills</span>
+                            <span>90%</span>
+                        </div>
+                        <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                            <div style="height: 100%; width: 90%; background: var(--accent); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 8px;">
+                            <span>Project Velocity</span>
+                            <span>85%</span>
+                        </div>
+                        <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                            <div style="height: 100%; width: 85%; background: #81C995; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 8px;">
+                            <span>Communication</span>
+                            <span>95%</span>
+                        </div>
+                        <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                            <div style="height: 100%; width: 95%; background: var(--accent); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 24px;">Goal Completion</h3>
+                    <div class="chart-container" style="align-items: flex-end; padding-bottom: 40px; position: relative;">
+                        <!-- Mock Bars -->
+                        <div class="chart-bar" data-height="60" style="height: 0; background: var(--accent);"></div>
+                        <div class="chart-bar" data-height="80" style="height: 0; background: #81C995;"></div>
+                        <div class="chart-bar" data-height="45" style="height: 0; background: var(--accent);"></div>
+                        <div class="chart-bar" data-height="90" style="height: 0; background: #81C995;"></div>
+                        <div class="chart-bar" data-height="70" style="height: 0; background: var(--accent);"></div>
+                        <div style="position: absolute; bottom: 10px; width: 100%; display: flex; justify-content: space-around; font-size: 0.75rem; color: var(--text-secondary);">
+                            <span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span><span>Curr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 32px;">
+                <h3 style="margin-bottom: 20px;">Detailed Insights</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    Overall performance has increased by 12% compared to the last quarter. You have successfully completed 4 major projects and contributed to 2 open-source initiatives within the company. Your peer review rating stands at 4.8/5.0.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

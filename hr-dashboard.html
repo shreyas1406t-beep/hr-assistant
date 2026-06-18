@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard - Nova HR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i data-lucide="shield-check"></i>
+                <span>Nova HR</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="briefcase"></i>
+                        <span>Jobs</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="users"></i>
+                        <span>Candidates</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i data-lucide="message-square"></i>
+                        <span>Feedback</span>
+                    </a>
+                </li>
+            </nav>
+
+            <div class="profile-section">
+                <div class="profile-img" id="userInitial">H</div>
+                <div class="profile-info">
+                    <div style="font-weight: 600; font-size: 0.875rem;" id="userEmail">hr@nova.com</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);" id="userRole">HR MANAGER</div>
+                </div>
+                <a href="#" id="logoutBtn" style="margin-left: auto; color: var(--text-secondary);">
+                    <i data-lucide="log-out" style="width: 18px;"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="navbar">
+                <h2>HR Management Dashboard</h2>
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <div class="card" style="padding: 8px 16px; display: flex; align-items: center; gap: 8px;">
+                        <i data-lucide="search" style="width: 16px; color: var(--text-secondary);"></i>
+                        <input type="text" placeholder="Search..." style="background: transparent; border: none; padding: 4px; font-size: 0.875rem;">
+                    </div>
+                    <i data-lucide="bell" style="cursor: pointer; color: var(--text-secondary);"></i>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-3" style="margin-bottom: 32px;">
+                <div class="card stat-card">
+                    <span class="stat-label">Total Employees</span>
+                    <span class="stat-value">1,280</span>
+                    <span class="stat-trend trend-up">↑ 12% vs last month</span>
+                </div>
+                <div class="card stat-card">
+                    <span class="stat-label">Active Jobs</span>
+                    <span class="stat-value">24</span>
+                    <span class="stat-trend">8 expiring soon</span>
+                </div>
+                <div class="card stat-card">
+                    <span class="stat-label">Pending Approvals</span>
+                    <span class="stat-value">15</span>
+                    <span class="stat-trend trend-down">↓ 2 since yesterday</span>
+                </div>
+            </div>
+
+            <!-- Pending Verifications Section -->
+            <div class="card" style="margin-bottom: 24px;">
+                <h3 style="margin-bottom: 20px;">Pending Offer Verifications</h3>
+                <div id="pendingVerificationsList" class="candidate-list">
+                    <!-- Dynamic list will be added here -->
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">Loading pending verifications...</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-2">
+                <!-- Job Creation -->
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Create New Job Position</h3>
+                    <form id="jobForm">
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g. Senior Frontend Developer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="skills">Skills (comma separated)</label>
+                            <input type="text" id="skills" placeholder="React, Node.js, CSS" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Experience Required</label>
+                            <select id="experience">
+                                <option value="entry">Entry Level (0-2 years)</option>
+                                <option value="mid">Mid Level (3-5 years)</option>
+                                <option value="senior">Senior (5+ years)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Job</button>
+                    </form>
+                </div>
+
+                <!-- Candidate Ranking -->
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Top Candidate Ranking</h3>
+                        <a href="#" style="font-size: 0.875rem;">View All</a>
+                    </div>
+                    <div class="candidate-list">
+                        <div class="candidate-item">
+                            <div class="candidate-info">
+                                <div class="profile-img" style="width: 32px; height: 32px; font-size: 0.75rem; background: #E8F0FE;">JD</div>
+                                <div>
+                                    <div style="font-weight: 500; font-size: 0.875rem;">John Doe</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Frontend Dev</div>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600; color: var(--accent);">98%</div>
+                                <span class="skill-match match-high">High Match</span>
+                            </div>
+                        </div>
+                        <div class="candidate-item">
+                            <div class="candidate-info">
+                                <div class="profile-img" style="width: 32px; height: 32px; font-size: 0.75rem; background: #FCE8E6;">JS</div>
+                                <div>
+                                    <div style="font-weight: 500; font-size: 0.875rem;">Jane Smith</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">UI Designer</div>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600; color: var(--accent);">85%</div>
+                                <span class="skill-match match-high">High Match</span>
+                            </div>
+                        </div>
+                        <div class="candidate-item">
+                            <div class="candidate-info">
+                                <div class="profile-img" style="width: 32px; height: 32px; font-size: 0.75rem; background: #E6F4EA;">MK</div>
+                                <div>
+                                    <div style="font-weight: 500; font-size: 0.875rem;">Mike King</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Backend Dev</div>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 600; color: var(--text-secondary);">62%</div>
+                                <span class="skill-match match-low">Low Match</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Analytics Placeholder -->
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Hiring Performance</h3>
+                    <div class="chart-container">
+                        <div class="chart-bar" data-height="40"></div>
+                        <div class="chart-bar" data-height="70"></div>
+                        <div class="chart-bar" data-height="55"></div>
+                        <div class="chart-bar" data-height="90"></div>
+                        <div class="chart-bar" data-height="30"></div>
+                        <div class="chart-bar" data-height="65"></div>
+                        <div class="chart-bar" data-height="80"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 12px; color: var(--text-secondary); font-size: 0.75rem;">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                </div>
+
+                <!-- Feedback Section -->
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">Employee Feedback Hub</h3>
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label for="feedbackMsg">Send Announcement or Feedback</label>
+                            <textarea id="feedbackMsg" rows="4" placeholder="Write something to the team..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                            <i data-lucide="send" style="width: 16px; margin-right: 8px;"></i>
+                            Send Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
